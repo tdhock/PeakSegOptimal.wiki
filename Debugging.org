@@ -1,0 +1,21 @@
+The code includes the following which should help with debugging.
+
+** run-time optimality checks via check_min_of
+The code uses check_min_of to make sure that set_to_min_less_of, set_to_min_more_of, and set_to_min_env_of return optimal solutions. If there is some problem (one of the inputs that is less than the output, which should be the min) then check_min_of throws an exception and prints a message about the functions that caused the error. At the bottom of the message are the actual coefficients and intervals stored, so you can copy that text and paste them into a plotting program such as 
+https://github.com/tdhock/coseg/blob/master/tests/testthat/plot.R to see if there are any problems which are visually obvious (there usually are). For example, here is a message I got recently:
+#+BEGIN_SRC text
+=min more(prev up cost)
+    Linear        Log        Constant    min_log_mean    max_log_mean   prev_log_mean data_i
+0.00000000000000000000e+00 0.00000000000000000000e+00 -1.50579293620309506707e+00            -inf        1.098612        1.098612 13374
+1.47372169993798088653e-04 -4.42116509981394238855e-04 -1.50574933808218780484e+00        1.098612        4.127134             inf 13374
+=prev down cost
+    Linear        Log        Constant    min_log_mean    max_log_mean   prev_log_mean data_i
+1.47372169993798088653e-04 -4.42116509981394238855e-04 -1.50582645029657946623e+00            -inf        0.000000        0.000000 13373
+2.94744339987596177307e-04 -5.89488679975192354614e-04 -1.50597382246657351956e+00        0.000000        4.127134             inf 13373
+=new down cost model
+    Linear        Log        Constant    min_log_mean    max_log_mean   prev_log_mean data_i
+0.00000000000000000000e+00 0.00000000000000000000e+00 -1.50579293620309506707e+00            -inf        0.000000        1.098612 13374
+2.94744339987596177307e-04 -5.89488679975192354614e-04 -1.50597382246657351956e+00        0.000000        1.098612             inf 13373
+1.47372169993798088653e-04 -4.42116509981394238855e-04 -1.50574933808218780484e+00        1.098612        4.127134             inf 13374
+#+END_SRC
+The resulting plot (after zooming in) is as below,
