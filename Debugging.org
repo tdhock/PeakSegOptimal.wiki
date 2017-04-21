@@ -1,8 +1,7 @@
 The code includes the following which should help with debugging.
 
 ** run-time optimality checks via check_min_of
-The code uses check_min_of to make sure that set_to_min_less_of, set_to_min_more_of, and set_to_min_env_of return optimal solutions. If there is some problem (one of the inputs that is less than the output, which should be the min) then check_min_of throws an exception and prints a message about the functions that caused the error. At the bottom of the message are the actual coefficients and intervals stored, so you can copy that text and paste them into a plotting program such as 
-https://github.com/tdhock/coseg/blob/master/tests/testthat/plot.R to see if there are any problems which are visually obvious (there usually are). For example, here is a message I got recently:
+The code uses check_min_of to make sure that set_to_min_less_of, set_to_min_more_of, and set_to_min_env_of return optimal solutions. If there is some problem (one of the inputs that is less than the output, which should be the min) then check_min_of throws an exception and prints a message about the functions that caused the error. At the bottom of the message are the actual coefficients and intervals stored, so you can copy that text and paste them into a [[https://github.com/tdhock/coseg/blob/master/tests/testthat/plot.R][plotting program]] to see if there are any problems which are visually obvious (there usually are). For example, here is a message I got recently:
 #+BEGIN_SRC text
 =min more(prev up cost)
     Linear        Log        Constant    min_log_mean    max_log_mean   prev_log_mean data_i
@@ -27,7 +26,7 @@ Each of those blocks is a table with one row for each function piece (interval) 
 - min_log_mean, max_log_mean: left and right limit of the interval in the log(mean) space.
 - prev_log_mean: mean of previous segment, computed by a previous min-less/more operation.
 - data_i: end of previous segment.
-After copying this code to https://github.com/tdhock/coseg/blob/master/tests/testthat/plot.R, the resulting plot (after zooming in) is as below,
+After copying this code to [[https://github.com/tdhock/coseg/blob/master/tests/testthat/plot.R]], the resulting plot (after zooming in) is as below,
 [[http://members.cbio.mines-paristech.fr/~thocking/figure-bad-new-down-cost.png]]
 It is clear from inspection of this plot that there was some problem with the min_env computation -- you can see the discontinuity in the green curve which starts near log(mean)=0.
 
