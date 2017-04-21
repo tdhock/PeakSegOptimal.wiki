@@ -31,3 +31,6 @@ After copying this code to [[https://github.com/tdhock/coseg/blob/master/tests/t
 It is clear from inspection of this plot that there was some problem with the min_env computation -- you can see the discontinuity in the green curve which starts near log(mean)=0.
 
 To see more details about what led to this problem, when the error is detected, the set_to_min_env_of method is re-run with verbose=1, meaning that details are printed during each step of the min_env computation. These details usually help determine the cause of the problem. If necessary, you can add more statements like =if(verbose)printf("something")= in the code for the min less/more/env operations.
+
+** Show details of computations (verbose=1)
+In PeakSegPDPALog you can edit the =#define IFPRINT= statement at the top in order to specify a data point and model size for which the details of all min less/more/env computations will be printed. 
