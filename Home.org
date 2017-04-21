@@ -1,0 +1,3 @@
+Welcome to the coseg wiki!
+
+Go to [[Debugging]].
